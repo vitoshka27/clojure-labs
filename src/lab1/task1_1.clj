@@ -27,8 +27,11 @@
     (= n 0) '("")
     :else (extend-words (generate-strings alphabet (dec n)) alphabet)))
 
-(comment
-  (generate-strings [\a \b \c] 2)
-  (generate-strings [\a \b] 3)
-  (generate-strings [\a \b \c] 0)
-  (generate-strings [\a \b] 5000))
+(defn -main
+  "Демонстрация работы"
+  [& _]
+  (println (generate-strings [\a \b \c] 2))
+  (println (generate-strings [\a \b] 3))
+  (println (generate-strings [\a \b \c] 0)))
+
+(comment (-main))

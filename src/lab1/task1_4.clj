@@ -33,8 +33,12 @@
                   '("")
                   (range n))))
 
-(comment
-  (generate-strings [\a \b \c] 2)
-  (generate-strings [\a \b] 3)
-  (generate-strings [\a \b \c] 0)
-  (generate-strings [\a \b] 5000))
+(defn -main
+  "Демонстрация работы"
+  [& _]
+  (println (generate-strings [\a \b \c] 2))
+  (println (generate-strings [\a \b] 3))
+  (println (generate-strings [\a \b \c] 0))
+  (println "n=5000 count:" (count (generate-strings [\a \b] 5000))))
+
+(comment (-main))

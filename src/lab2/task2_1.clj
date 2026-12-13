@@ -32,8 +32,16 @@
                           0.0)]
            (* sign (+ base-val tail-val))))))))
 
-(comment
-  (def int-cos (integrate-memo (fn [t] (Math/cos t)) 0.05))
-  (int-cos 0.0)
-  (int-cos (/ Math/PI 2))
-  (int-cos Math/PI))
+(defn -main
+  "Демонстрация и замер времени"
+  [& _]
+  (let [int-cos (integrate-memo (fn [t] (Math/cos t)) 0.01)]
+    (println "0:" (int-cos 0.0))
+    (println "pi/2:" (int-cos (/ Math/PI 2)))
+    (println "pi:" (int-cos Math/PI))
+    (println "Первый вызов x=50:")
+    (println (time (int-cos 50.0)))
+    (println "Повторный вызов x=50:")
+    (println (time (int-cos 50.0)))))
+
+(comment (-main))

@@ -30,10 +30,15 @@
           (concat-blocks)
           (doall)))))
 
-(comment
-  (defn heavy-even? [n]
-    (Thread/sleep 20)
-    (even? n))
+(defn -main
+  "Демонстрация ускорения через time"
+  [& _]
+  (let [heavy-even? (fn [n]
+                      (Thread/sleep 20)
+                      (even? n))]
+    (println "Обычный filter:")
+    (println (time (doall (filter heavy-even? (range 40)))))
+    (println "Параллельный pfilter:")
+    (println (time (pfilter heavy-even? (range 40) 5)))))
 
-  (time (doall (filter heavy-even? (range 40))))
-  (time (pfilter heavy-even? (range 40) 5)))
+(comment (-main))
