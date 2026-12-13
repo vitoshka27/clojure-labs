@@ -31,14 +31,14 @@
           (doall)))))
 
 (defn -main
-  "Демонстрация ускорения через time"
+  "Демонстрация ускорения"
   [& _]
   (let [heavy-even? (fn [n]
                       (Thread/sleep 20)
                       (even? n))]
     (println "Обычный filter:")
     (println (time (doall (filter heavy-even? (range 40)))))
-    (println "Параллельный pfilter:")
+    (println "pfilter:")
     (println (time (pfilter heavy-even? (range 40) 5)))))
 
 (comment (-main))

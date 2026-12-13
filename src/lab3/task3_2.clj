@@ -40,14 +40,14 @@
      (process-batches pred threads (split-blocks block-size coll)))))
 
 (defn -main
-  "Демонстрация ускорения на бесконечном потоке"
+  "Демонстрация ускорения"
   [& _]
   (let [heavy-even? (fn [n]
                       (Thread/sleep 20)
                       (even? n))]
     (println "Обычный filter:")
     (println (time (doall (take 20 (filter heavy-even? (iterate inc 0))))))
-    (println "Ленивый параллельный pfilter-lazy:")
+    (println "pfilter-lazy:")
     (println (time (doall (take 20 (pfilter-lazy heavy-even? (iterate inc 0) 5 4)))))))
 
 (comment (-main))

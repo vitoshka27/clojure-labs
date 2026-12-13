@@ -28,7 +28,7 @@
          (* sign (+ base-val tail-val)))))))
 
 (defn -main
-  "Демонстрация и замер времени"
+  "Демонстрация"
   [& _]
   (let [int-cos (integrate-stream (fn [t] (Math/cos t)) 0.01)]
     (println "0:" (int-cos 0.0))

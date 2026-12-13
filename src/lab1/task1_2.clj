@@ -38,7 +38,7 @@
         (recur (dec step) (extend-words words alphabet))))))
 
 (defn -main
-  "Демонстрация работы"
+  "Демонстрация"
   [& _]
   (println (generate-strings [\a \b \c] 2))
   (println (generate-strings [\a \b] 3))
