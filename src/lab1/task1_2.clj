@@ -15,14 +15,14 @@
 
 (defn- extend-words
   "Расширяет список слов алфавитом"
-  [words alphabet]
-  (loop [words words
-         acc '()]
-    (if (empty? words)
-      acc
-      (let [word (first words)
-            word-extensions (extend-word word alphabet)]
-        (recur (rest words) (concat word-extensions acc))))))
+  ([words alphabet]
+   (extend-words words alphabet '()))
+  ([words alphabet acc]
+   (if (empty? words)
+     acc
+     (let [word (first words)
+           word-extensions (extend-word word alphabet)]
+       (recur (rest words) alphabet (concat word-extensions acc))))))
 
 (defn generate-strings
   "Строки длины n без двух одинаковых символов подряд"
