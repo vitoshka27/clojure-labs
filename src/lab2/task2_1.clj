@@ -21,10 +21,10 @@
              sign (if (< x 0.0) -1.0 1.0)
              abs-x (Math/abs x)
              k (int (Math/floor (/ abs-x h)))]
-         (loop [i 0]
-           (when (<= i k)
+         (loop [i 200]
+           (when (< i k)
              (mem-step mem-step i)
-             (recur (inc i))))
+             (recur (+ i 200))))
          (let [base-val (mem-step mem-step k)
                tail-len (- abs-x (* k h))
                tail-val (if (> tail-len 1e-12)
@@ -35,13 +35,19 @@
 (defn -main
   "Демонстрация"
   [& _]
-  (let [int-cos (integrate-memo (fn [t] (Math/cos t)) 0.01)]
+  (let [int-cos (integrate-memo (fn [t] (Math/cos t)) 0.005)]
     (println "0:" (int-cos 0.0))
     (println "pi/2:" (int-cos (/ Math/PI 2)))
     (println "pi:" (int-cos Math/PI))
-    (println "Первый вызов x=50:")
+    (println "Первый вызов x=50.0:")
     (println (time (int-cos 50.0)))
-    (println "Повторный вызов x=50:")
-    (println (time (int-cos 50.0)))))
+    (println "Повторный вызов x=50.0:")
+    (println (time (int-cos 50.0)))
+    (println "Следующая точка x=50.1:")
+    (println (time (int-cos 50.1)))
+    (println "Следующая точка x=50.2:")
+    (println (time (int-cos 50.2)))
+    (println "Следующая точка x=50.3:")
+    (println (time (int-cos 50.3)))))
 
 (comment (-main))
